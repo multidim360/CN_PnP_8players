@@ -1246,10 +1246,16 @@ function Ft() {
                 (0, j.jsx)(`strong`, { children: `NOSTRA` }),
               ],
             }),
-            (0, j.jsx)(`button`, {
-              className: `text-button`,
-              onClick: () => ae(!0),
-              children: X`Regole 2.0`,
+            (0, j.jsxs)(`div`, {
+              className: `header-actions`,
+              children: [
+                (0, j.jsx)(`button`, {
+                  className: `text-button`,
+                  onClick: () => ae(!0),
+                  children: X`Regole 2.0`,
+                }),
+                (0, j.jsx)(CnFullscreenButton, {}),
+              ],
             }),
           ],
         });
@@ -1279,6 +1285,7 @@ function Ft() {
             className: `game-status`,
             children: X`Atto ${o} - ${PH[e] || e} - ${oe.length} in gioco`,
           }),
+          (0, j.jsx)(CnFullscreenButton, {}),
           e !== `gameOver` &&
             (0, j.jsx)(`button`, {
               className: `text-button pause-button`,

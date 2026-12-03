@@ -1,0 +1,17 @@
+/* Testata sempre visibile durante lo scorrimento.
+   "clip" taglia come "hidden", ma non impedisce a position: sticky di funzionare. */
+.app-shell {
+  overflow: clip;
+}
+.app-header {
+  position: sticky;
+  top: 0;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.app-header .pause-button {
+  flex-shrink: 0;
+}

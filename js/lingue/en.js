@@ -727,6 +727,8 @@ var EN = {
   "Dopo che il Magistrato avrà segnalato il più sospetto alla luce delle indagini, la cittadinanza voterà chi mandare in prigione.": "After the Magistrate has named the most suspect in light of the investigation, the citizens will vote on whom to send to prison.",
   "Questo è quanto: leggete bene e seguite le indicazioni che trovate scritte nel dispositivo. Buon divertimento e che vinca il migliore!": "That is all: read carefully and follow the instructions written on the device. Have fun, and may the best win!",
   Pausa: "Pause",
+  "Schermo intero": "Full screen",
+  "Esci da schermo intero": "Exit full screen",
   Riprendi: "Resume",
   " (interrogato)": " (interrogated)",
   " e ": " and ",
