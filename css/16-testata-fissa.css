@@ -46,3 +46,15 @@
     height: 50px;
   }
 }
+
+/* Titolo su tre righe */
+.hero-panel h1.title-logo {
+  position: relative;
+  z-index: 1;
+  line-height: 0;
+}
+.title-logo img {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}

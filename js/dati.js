@@ -79,6 +79,7 @@ var jt = {
 };
 var Mt = () => ({
   bossTargetId: null,
+  bossPunishId: null,
   mafiaAction: null,
   mafiaExecutorId: null,
   mafiaAbstentions: {},

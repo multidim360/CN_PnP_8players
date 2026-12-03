@@ -922,10 +922,33 @@ function Ft() {
           }
         }
       };
-      e.mafiaAction === `attacco` &&
+      // Punizione del Boss: avviene prima di ogni altra azione e ignora qualsiasi protezione.
+      let pun = n.find(
+          (x) => x.id === e.bossPunishId && x.role === `Mafioso` && x.status === `active`,
+        ),
+        act = e.mafiaAction,
+        exec = e.mafiaExecutorId,
+        sign = e.mafiaSign,
+        join = { ...e.mafiaJoin },
+        sign2 = e.mafiaSign2;
+      if (pun) {
+        pun.status = `dead`;
+        r.push(
+          X`†Freddato ${pun.name}. Gli inquirenti concludono che si tratti di un Regolamento dei conti all'interno della mafia.`,
+        );
+        delete join[pun.id];
+        if (exec === pun.id) {
+          // chi e' morto non agisce: subentra l'eventuale complice, altrimenti l'azione salta
+          let other = Object.keys(join).find((id) => join[id] === !0);
+          if (act === `attacco` && other !== void 0)
+            ((exec = Number(other)), (sign = sign2), (join = {}));
+          else act = `annullata`;
+        }
+      }
+      act === `attacco` &&
         e.bossTargetId !== null &&
-        att(e.bossTargetId, e.mafiaExecutorId, e.mafiaSign, e.mafiaJoin, e.mafiaSign2);
-      (e.mafiaAction === `ricatto` &&
+        att(e.bossTargetId, exec, sign, join, sign2);
+      (act === `ricatto` &&
         e.bossTargetId !== null &&
         e.demandedVoteId !== null &&
         ((n = n.map((t) =>
@@ -938,13 +961,15 @@ function Ft() {
             : t,
         )),
         (r.push(
-          [
-            X`Nessuna vittima, ma la città non dorme sonni tranquilli.`,
-            X`Notte senza sangue, ma in piazza si respira un'aria pesante.`,
-          ][Math.floor(Math.random() * 2)],
+          pun
+            ? X`Notte di tensione: un'ombra di minaccia sulla città.`
+            : [
+                X`Nessuna vittima, ma la città non dorme sonni tranquilli.`,
+                X`Notte senza sangue, ma in piazza si respira un'aria pesante.`,
+              ][Math.floor(Math.random() * 2)],
         ),
         (blkIdx = r.length - 1))),
-        e.mafiaAction === null
+        e.mafiaAction === null && !pun
           ? r.push(X`Notte di calma piatta: nessun fatto di cronaca nera.`)
           : r.length === 0 && r.push(X`Nessuna vittima nella notte: la cronaca nera tace.`),
         intel !== null && setPoliceIntel((l) => [...l, { round: o, id: intel }]),
@@ -954,7 +979,9 @@ function Ft() {
             let bt = n.find((x) => x.id === e.retaliationTargetId);
             if (!bt || bt.status !== `active`) return;
             let bx =
-              e.bonusMode === `scagnozzi` && e.bonusExecutorId !== null
+              e.bonusMode === `scagnozzi` &&
+              e.bonusExecutorId !== null &&
+              e.bonusExecutorId !== pun?.id
                 ? e.bonusExecutorId
                 : n.find((x) => x.role === `Boss`)?.id;
             let nb0 = n.filter((x) => x.status !== `active`).length;
@@ -1305,14 +1332,7 @@ function Ft() {
           (0, j.jsxs)(`section`, {
             className: `hero-panel`,
             children: [
-              (0, j.jsx)(`p`, { className: `eyebrow`, children: `PROTOTIPO PASS-AND-PLAY` }),
-              (0, j.jsxs)(`h1`, {
-                children: [
-                  `Cosa...`,
-                  (0, j.jsx)(`br`, {}),
-                  (0, j.jsx)(`span`, { children: `Nostra!` }),
-                ],
-              }),
+              (0, j.jsx)(CnTitle, {}),
               (0, j.jsx)(`p`, {
                 className: `hero-story`,
                 style: { whiteSpace: `pre-line` },
@@ -1438,9 +1458,7 @@ function Ft() {
         children: (0, j.jsxs)(`section`, {
           className: `hero-panel`,
           children: [
-            (0, j.jsxs)(`h1`, {
-              children: [`Cosa...`, (0, j.jsx)(`br`, {}), (0, j.jsx)(`span`, { children: `Nostra!` })],
-            }),
+            (0, j.jsx)(CnTitle, {}),
             (0, j.jsxs)(`div`, {
               className: `hero-copy`,
               style: { display: `grid`, gap: `12px` },
@@ -3144,6 +3162,26 @@ function Ft() {
                   }),
                 ],
               }),
+            bossAbstentionNotice &&
+              !bossAlone &&
+              (0, j.jsxs)(j.Fragment, {
+                children: [
+                  (0, j.jsx)(It, {
+                    label: X`Vuoi punire uno scagnozzo?`,
+                    players: [
+                      { id: -1, name: X`Nessuna punizione` },
+                      ...oe.filter((x) => x.role === `Mafioso`),
+                    ],
+                    selected: f.bossPunishId ?? -1,
+                    onSelect: (id) => p((t) => ({ ...t, bossPunishId: id === -1 ? null : id })),
+                  }),
+                  f.bossPunishId != null &&
+                    (0, j.jsx)(`p`, {
+                      className: `action-help`,
+                      children: X`Condanna a morte per ${ce(f.bossPunishId)}: questa notte non avrà alcuna possibilità di difesa.`,
+                    }),
+                ],
+              }),
             (0, j.jsx)(`p`, {
               className: `action-help`,
               children: bossAlone
@@ -3155,7 +3193,7 @@ function Ft() {
               players: e2,
               selected: f.bossTargetId,
               onSelect: (e) => {
-                (setBossAbstentionNotice(!1), p((t) => ({ ...t, bossTargetId: e })));
+                p((t) => ({ ...t, bossTargetId: e }));
               },
             }),
             bossAlone &&

@@ -190,3 +190,14 @@ function CnLogo() {
     ],
   });
 }
+
+/* TITOLO delle schermate iniziali: logo su tre righe. */
+function CnTitle() {
+  return (0, j.jsx)(`h1`, {
+    className: `title-logo`,
+    children: (0, j.jsx)(`img`, {
+      src: `assets/logo-titolo.png`,
+      alt: `Cosa.. Nostra! Prototipo pass-and-play`,
+    }),
+  });
+}
