@@ -15,3 +15,34 @@
 .app-header .pause-button {
   flex-shrink: 0;
 }
+
+/* Logo */
+.header-logo {
+  flex-shrink: 0;
+}
+.header-logo img {
+  display: block;
+  width: auto;
+  height: 52px;
+}
+/* Telefono: logo e pulsanti sulla prima riga, stato della partita sotto */
+@media (max-width: 619px) {
+  .app-header.game-header {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .game-header .game-status {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+@media (min-width: 620px) {
+  .header-logo img {
+    height: 40px;
+  }
+}
+@media (min-width: 760px) {
+  .header-logo img {
+    height: 50px;
+  }
+}

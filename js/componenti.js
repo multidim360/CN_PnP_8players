@@ -180,3 +180,13 @@ function zt() {
   });
 }
 
+/* LOGO della testata: monogramma sui telefoni in verticale, logo intero dagli schermi di 620px. */
+function CnLogo() {
+  return (0, j.jsxs)(`picture`, {
+    className: `header-logo`,
+    children: [
+      (0, j.jsx)(`source`, { media: `(min-width: 620px)`, srcSet: `assets/logo.png` }),
+      (0, j.jsx)(`img`, { src: `assets/logo-compatto.png`, alt: `Cosa Nostra` }),
+    ],
+  });
+}

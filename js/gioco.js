@@ -1238,14 +1238,7 @@ function Ft() {
         return (0, j.jsxs)(`header`, {
           className: `app-header`,
           children: [
-            (0, j.jsxs)(`div`, {
-              className: `brand-mark`,
-              "aria-label": `Cosa Nostra`,
-              children: [
-                (0, j.jsx)(`span`, { children: `COSA` }),
-                (0, j.jsx)(`strong`, { children: `NOSTRA` }),
-              ],
-            }),
+            (0, j.jsx)(CnLogo, {}),
             (0, j.jsxs)(`div`, {
               className: `header-actions`,
               children: [
@@ -1279,23 +1272,29 @@ function Ft() {
         hh = Math.floor(tm / 60),
         mm = String(tm % 60).padStart(2, `0`);
       return (0, j.jsxs)(`header`, {
-        className: `app-header`,
+        className: `app-header game-header`,
         children: [
+          (0, j.jsx)(CnLogo, {}),
           (0, j.jsx)(`div`, {
             className: `game-status`,
             children: X`Atto ${o} - ${PH[e] || e} - ${oe.length} in gioco`,
           }),
-          (0, j.jsx)(CnFullscreenButton, {}),
-          e !== `gameOver` &&
-            (0, j.jsx)(`button`, {
-              className: `text-button pause-button`,
-              onClick: () => {
-                (ne(!1), setPauseView(`menu`), setXpState(`idle`), setSuspendAsk(!0));
-              },
-              "aria-label": X`Pausa`,
-              title: X`Pausa`,
-              children: (0, j.jsx)(CnPause, { size: 22 }),
-            }),
+          (0, j.jsxs)(`div`, {
+            className: `header-actions`,
+            children: [
+              (0, j.jsx)(CnFullscreenButton, {}),
+              e !== `gameOver` &&
+                (0, j.jsx)(`button`, {
+                  className: `text-button pause-button`,
+                  onClick: () => {
+                    (ne(!1), setPauseView(`menu`), setXpState(`idle`), setSuspendAsk(!0));
+                  },
+                  "aria-label": X`Pausa`,
+                  title: X`Pausa`,
+                  children: (0, j.jsx)(CnPause, { size: 22 }),
+                }),
+            ],
+          }),
         ],
       });
     },
