@@ -6,5 +6,16 @@
   "display": "fullscreen",
   "background_color": "#201f1b",
   "theme_color": "#201f1b",
-  "icons": [{ "src": "assets/favicon.png", "sizes": "192x192", "type": "image/png" }]
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
